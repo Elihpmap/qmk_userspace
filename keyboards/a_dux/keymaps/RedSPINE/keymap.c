@@ -1,6 +1,7 @@
 // Copyright 2022 @filterpaper
 // SPDX-License-Identifier: GPL-2.0;
 // Spine keymap for RedSPINE, made for BÉPO layout
+// Original here: https://github.com/RedSPINE/qmk_firmware/blob/master/keyboards/a_dux/keymaps/default/keymap.c
 
 #include QMK_KEYBOARD_H
 // Philosophy
@@ -42,7 +43,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_Q,       KC_W,       KC_E,       KC_R,       KC_T,                   KC_Y,       KC_U,       KC_I,       KC_O,       KC_QUOT,
     KC_A,       KC_S,       KC_D,       KC_F,       KC_G,                   KC_H,       KC_J,       KC_K,       KC_L,       KC_SCLN,
     KC_Z,       KC_C,       KC_X,       KC_V,       KC_B,                   KC_RBRC,    KC_M,       KC_COMM,    KC_DOT,     KC_SLSH,
-                                      MO(ShCt0),    LT(NUM,KC_ENT),         LT(NUM,KC_SPC),   KC_LSFT 
+                                      MO(ShCt0),    LT(NUM,KC_ENT),         LT(BÉP1,KC_SPC),   KC_LSFT 
     ),
     [BÉP1] = LAYOUT_split_3x5_2(// More BÉPO with Transparency
 //  Ææ          ♥(´)        (˙)(¨)      Œœ          `(`)
@@ -66,11 +67,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
     [ShCt0] = LAYOUT_split_3x5_2(// Shortcuts Left Hand Only                Navigation and Formatting
 //  ESC         CTRL+D      DEL         CTRL+A      ALT+F4                  PAGE_UP     HOME        ARROW_UP    END         F2
-//  SHIFT       WINDOWS/L6  LALT        TAB         CTRL+Z                  PAGE_DOWN   ARROW_LEFT  ARROW_DOWN  ARROW_RIGHT CTRL+F
+//  SHIFT  WINDOWS/MOUSELayer  LALT     TAB         CTRL+Z                  PAGE_DOWN   ARROW_LEFT  ARROW_DOWN  ARROW_RIGHT CTRL+F
 //  LAYERS      CTRL+X      CTRL+C      CTRL+S      CTRL+V                  DEL         BACKSPACE                           
 //                                      PRESSED     NONE                    CTRL        NONE
-    KC_ESC,     C(KC_D),    KC_DEL,     C(KC_Q),    A(KC_F4),               KC_PGaUP,   KC_HOME,    KC_UP,      KC_END,     KC_F2,
-    KC_LSFT,    LT(6,KC_LGUI),KC_LALT,  KC_TAB,     C(KC_W),                KC_PGDN,    KC_LEFT,    KC_DOWN,    KC_RGHT,    C(KC_F),
+    KC_ESC,     C(KC_D),    KC_DEL,     C(KC_Q),    A(KC_F4),               KC_PGUP,    KC_HOME,    KC_UP,      KC_END,     KC_F2,
+    KC_LSFT,LT(MOUSE,KC_LGUI),KC_LALT,  KC_TAB,     C(KC_W),                KC_PGDN,    KC_LEFT,    KC_DOWN,    KC_RGHT,    C(KC_F),
     ___,        C(KC_X),    C(KC_C),    C(KC_S),    C(KC_V),                KC_DEL,     KC_BSPC,    ___,        ___,        ___,
                                         KC_TRNS,    ___,                    KC_RCTL,    MO(MOUSE)
     ),
@@ -99,7 +100,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ___,        ___,        G(KC_L),    G(KC_D),    G(KC_SPC),              ___,        KC_VOLD,    KC_MUTE,    KC_VOLU,    ___,
     ___,        KC_TRNS,    G(S(KC_S)), G(KC_E),    G(KC_R),                ___,        KC_MPRV,    KC_MPLY,    KC_MNXT,    ___,
     ___,        ___,        ___,        G(KC_X),    G(KC_V),                ___,        ___,        ___,        ___,        ___,
-                                        KC_TRNS,    TG(3),                  ___,        _______
+                                        KC_TRNS,    TG(ShCt1),              ___,        _______
     ),
 
     // ========================================================= GAMING =========================================================
